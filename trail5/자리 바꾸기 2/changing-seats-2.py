@@ -18,4 +18,5 @@ for _ in range(3):
             dt[line[e]][1].add(e)
             dt[line[e]][0] += 1
 for d in dt.values():
+    
     print(d[0])
