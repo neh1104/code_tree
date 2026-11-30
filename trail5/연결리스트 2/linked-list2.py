@@ -63,6 +63,7 @@ for k in range(Q):
         n_val = target.next.data if target.next else 0
         print(f"{p_val} {n_val}")
 
+
 for i in range(1, N + 1):
     n_val = nodes[i].next.data if nodes[i].next else 0
     print(n_val, end=" ")
