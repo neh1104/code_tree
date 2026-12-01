@@ -67,5 +67,6 @@ for i in range(Q):
 
     if left_name is None or right_name is None or left_name == right_name:
         print(-1)
+        
     else:
         print(left_name, right_name)
