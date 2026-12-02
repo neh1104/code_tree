@@ -9,6 +9,7 @@ for i in range(Q):
         new_city[i] = query[1]
 
 # Please write your code here.
+
 class Node:
     def __init__(self, name):
         self.name = name
