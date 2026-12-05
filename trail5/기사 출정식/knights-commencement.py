@@ -9,7 +9,6 @@ class Node:
         self.data = data
         self.prev = None
         self.next = None
-
 node = dict()
 for i in knight:
     node[i] = Node(i)
