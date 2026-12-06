@@ -21,53 +21,39 @@ class Node:
         self.data = data
         self.prev = None
         self.next = None
+def make_node(last, B):
+    global node
+    node += [Node(i) for i in range(last+1, last+B+1)]
+    for i in range(last+2, last+B):
+        node[i].next = node[i+1]
+        node[i].prev = node[i-1]
+    if B != 1:
+        node[last+1].next = node[last+2]
+        node[last+B].prev = node[last+B-1]
 
-
-nodes = {1: Node(1)}
-next_num = 2
-out = []
-
+node = [None]+[Node(1)]
+last = 1
 for i in range(Q):
-    op = option[i]
-    target_num = a[i]
-    cnt = b[i]
-
-    if op == 1 or op == 2:
-        first = Node(next_num)
-        nodes[next_num] = first
-        curr = first
-        for num in range(next_num + 1, next_num + cnt):
-            nxt = Node(num)
-            curr.next = nxt
-            nxt.prev = curr
-            curr = nxt
-            nodes[num] = nxt
-        last = curr
-        next_num += cnt
-
-        target = nodes[target_num]
-        if op == 1:
-            after = target.next
-            target.next = first
-            first.prev = target
-            last.next = after
-            if after is not None:
-                after.prev = last
+    o, A, B = option[i], a[i], b[i]
+    if o in [1, 2]:
+        make_node(last, B)
+        if o == 1:
+            if node[A].next:
+                node[A].next.prev = node[last+B]
+            node[last+B].next = node[A].next
+            node[A].next = node[last+1]
+            node[last+1].prev = node[A]
         else:
-            before = target.prev
-            last.next = target
-            target.prev = last
-            first.prev = before
-            if before is not None:
-                before.next = first
-
+            if node[A].prev:
+                node[A].prev.next = node[last+1]
+            node[last+B].next = node[A]
+            node[last+1].prev = node[A].prev
+            node[A].prev = node[last+B]
+        last += B
     else:
-        target = nodes[target_num]
-        prev_val = target.prev.data if target.prev is not None else -1
-        next_val = target.next.data if target.next is not None else -1
-        if prev_val == -1 or next_val == -1:
-            out.append("-1")
+        if node[A].prev == None or node[A].next == None:
+            print(-1)
         else:
-            out.append(f"{prev_val} {next_val}")
+            print(node[A].prev.data, node[A].next.data)
 
-print("\n".join(out))
+#print(*[i.data for i in node[1:]])
