@@ -55,5 +55,3 @@ for i in range(Q):
             print(-1)
         else:
             print(node[A].prev.data, node[A].next.data)
-
-#print(*[i.data for i in node[1:]])
