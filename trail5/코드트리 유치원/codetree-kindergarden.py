@@ -21,6 +21,7 @@ class Node:
         self.data = data
         self.prev = None
         self.next = None
+        
 def make_node(last, B):
     global node
     node += [Node(i) for i in range(last+1, last+B+1)]
@@ -53,5 +54,6 @@ for i in range(Q):
     else:
         if node[A].prev == None or node[A].next == None:
             print(-1)
+            
         else:
             print(node[A].prev.data, node[A].next.data)
