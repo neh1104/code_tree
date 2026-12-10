@@ -23,7 +23,6 @@ class Node:
         self.prev = None
         self.next = None
 
-
 node = [None, Node(1)]
 last = 1
 
