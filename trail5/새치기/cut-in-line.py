@@ -28,101 +28,69 @@ for i in range(Q):
 
 # Please write your code here.
 
-prev_node = [0] * (N + 1)
-next_node = [0] * (N + 1)
-head = [-1] * M
-tail = [-1] * M
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.prev = None
+        self.next = None
 
-def detach(a, b):
-    p, n = prev_node[a], next_node[b]
+def update_head(old_node, new_node):
+    for idx in range(M):
+        if head[idx] is old_node:
+            head[idx] = new_node
 
-    if p:
-        next_node[p] = n
+def move(h, t, target):
+    if h.prev:
+        h.prev.next = t.next
     else:
-        for i in range(M):
-            if head[i] == a:
-                head[i] = n
-                break
-
-    if n:
-        prev_node[n] = p
+        update_head(h, t.next)
+    if t.next:
+        t.next.prev = h.prev
+    h.prev = target.prev
+    t.next = target
+    if target.prev:
+        target.prev.next = h
     else:
-        for i in range(M):
-            if tail[i] == b:
-                tail[i] = p
-                break
+        update_head(target, h)
+    target.prev = t
 
-    prev_node[a] = 0
-    next_node[b] = 0
-
-def insert_before(c, a, b):
-    p = prev_node[c]
-
-    prev_node[a] = p
-    next_node[b] = c
-    prev_node[c] = b
-
-    if p:
-        next_node[p] = a
-    else:
-        for i in range(M):
-            if head[i] == c:
-                head[i] = a
-                break
-
+node = [None]+[Node(i) for i in range(1, N+1)]
+head = [0] * M
 for i in range(M):
-    if line_size[i] == 0:
-        continue
+    s = line_size[i]
+    l = line[i]
+    for man in range(s):
+        if not (man == 0 or man == s-1):
+            node[l[man]].prev = node[l[man-1]]
+            node[l[man]].next = node[l[man+1]]
+        else:
+            if man == 0:
+                head[i] = node[l[man]]
+                node[l[man]].next = node[l[man+1]]
+            else:
+                node[l[man]].prev = node[l[man-1]]
 
-    head[i] = line[i][0]
-    tail[i] = line[i][-1]
-
-    for j in range(line_size[i] - 1):
-        a, b = line[i][j], line[i][j + 1]
-        next_node[a] = b
-        prev_node[b] = a
-
-for q in cmd:
-    op = q[0]
-
-    if op == 1:
-        a, b = q[1], q[2]
-
-        if a == b or next_node[a] == b:
-            continue
-
-        detach(a, a)
-        insert_before(b, a, a)
-
-    elif op == 2:
-        a = q[1]
-        detach(a, a)
-
-    elif op == 3:
-        a, b, c = q[1], q[2], q[3]
-
-        if a == c or b == c:
-            continue
-
-        cur = a
-        while cur != 0 and cur != b and cur != c:
-            cur = next_node[cur]
-
-        if cur == c:
-            continue
-
-        detach(a, b)
-        insert_before(c, a, b)
-out = []
-
-for i in range(M):
-    cur = head[i]
-    row = []
-
-    while cur:
-        row.append(str(cur))
-        cur = next_node[cur]
-
-    out.append(" ".join(row) if row else "-1")
-
-print("\n".join(out))
+for i in range(Q):
+    c = cmd[i]
+    if c[0] == 1:
+        move(node[c[1]], node[c[1]], node[c[2]])
+    elif c[0] == 2:
+        if node[c[1]].prev:
+            node[c[1]].prev.next = node[c[1]].next
+        else:
+            update_head(node[c[1]], node[c[1]].next)
+        if node[c[1]].next:
+            node[c[1]].next.prev = node[c[1]].prev
+    else:
+        move(node[c[1]], node[c[2]], node[c[3]])
+#for n in node:
+#    print(n.data, n.prev.data if n.prev else '', n.next.data if n.next else '')
+for h in head:
+    cur = h
+    if cur:
+        while cur:
+            print(cur.data, end = ' ')
+            cur = cur.next
+        print()
+    else:
+        print(-1)
