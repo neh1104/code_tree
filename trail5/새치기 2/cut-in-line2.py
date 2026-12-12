@@ -49,7 +49,6 @@ for i in range(N):
     if pos == X - 1:
         tail[line_idx] = i
 
-
 def detach_single(u):
     l = node_line[u]
     p = prev[u]
