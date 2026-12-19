@@ -16,7 +16,6 @@ MAX = max(points)
 for i in range(MAX+1):
     s[i] += s[i-1]
 
-#print(*s)
 for st, ed in ranges:
     if st > MAX:
         print(0)
