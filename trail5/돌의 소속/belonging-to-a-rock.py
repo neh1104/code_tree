@@ -7,16 +7,18 @@ queries = [tuple(map(int, input().split())) for _ in range(Q)]
 
 # Please write your code here.
 
-prefix = [[0] * 4 for _ in range(N + 1)]
+ls = [[0]*(N+1) for _ in range(3)]
 
-for i in range(1, N + 1):
-    prefix[i][1] = prefix[i - 1][1]
-    prefix[i][2] = prefix[i - 1][2]
-    prefix[i][3] = prefix[i - 1][3]
-    prefix[i][arr[i - 1]] += 1
+for i in range(1, N+1):
+    ls[arr[i-1]-1][i] += 1
+
+for i in range(3):
+    for j in range(1, N+1):
+        ls[i][j] += ls[i][j-1]
+
+#print(*ls, sep = '\n')
 
 for a, b in queries:
-    c1 = prefix[b][1] - prefix[a - 1][1]
-    c2 = prefix[b][2] - prefix[a - 1][2]
-    c3 = prefix[b][3] - prefix[a - 1][3]
-    print(c1, c2, c3)
+    for i in range(3):
+        print(ls[i][b]-ls[i][a-1], end = ' ')
+    print()
