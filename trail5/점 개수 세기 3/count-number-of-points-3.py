@@ -3,9 +3,17 @@ points = list(map(int, input().split()))
 queries = [tuple(map(int, input().split())) for _ in range(q)]
 
 # Please write your code here.
-import bisect
+from sortedcontainers import SortedSet
 
-points.sort()
+nums = SortedSet(points)
 
+mapper = dict()
+for i in range(n):
+    mapper[nums[i]] = i
+
+result = []
 for a, b in queries:
-    print(bisect.bisect_right(points, b) - bisect.bisect_left(points, a))
+    new_a, new_b = mapper[a], mapper[b]
+    result.append(new_b-new_a+1)
+
+print(*result, sep = '\n')
