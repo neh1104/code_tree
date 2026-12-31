@@ -3,13 +3,14 @@ points = list(map(int, input().split()))
 queries = [tuple(map(int, input().split())) for _ in range(q)]
 
 # Please write your code here.
+from sortedcontainers import SortedSet
 
-import bisect
+points = SortedSet(points)
+points.add(float('inf'))
 
-points.sort()
+nums = {x: i for i, x in enumerate(points)}
 
-out = []
 for a, b in queries:
-    left = bisect.bisect_left(points, a)
-    right = bisect.bisect_right(points, b)
-    print(right - left)
+    ai = nums[points[points.bisect_left(a)]]
+    bi = nums[points[points.bisect_right(b)]]
+    print(bi-ai)
