@@ -22,8 +22,6 @@ MAX = 0
 for i in range(3):
     for j in range(1, N+1):
         for k in range(3):
-            if i == k:
-                continue
             now = pref[i][j]+pref[k][N]-pref[k][j]
             MAX = max(MAX, now)
 print(MAX)
